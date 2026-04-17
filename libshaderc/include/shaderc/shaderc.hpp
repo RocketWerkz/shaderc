@@ -172,6 +172,11 @@ class CompileOptions {
     shaderc_compile_options_set_generate_debug_info(options_);
   }
 
+  // Sets the compiler mode to emit non-semantic shader debug information.
+  void SetEmitNonSemanticShaderDebugInfo() {
+    shaderc_compile_options_set_emit_nonsemantic_shader_debug_info(options_);
+  }
+
   // Sets the compiler optimization level to the given level. Only the last one
   // takes effect if multiple calls of this function exist.
   void SetOptimizationLevel(shaderc_optimization_level level) {

@@ -344,7 +344,7 @@ std::tuple<bool, std::vector<uint32_t>, size_t> Compiler::Compile(
   options.generateDebugInfo = generate_debug_info_;
   options.disableOptimizer = true;
   options.optimizeSize = false;
-  if (generate_debug_info_) {
+  if (emit_nonsemantic_shader_debug_info_) {
     options.emitNonSemanticShaderDebugInfo = true;
     options.emitNonSemanticShaderDebugSource = true;
   }
@@ -444,6 +444,11 @@ void Compiler::SetGenerateDebugInfo() {
       enabled_opt_passes_[i] = PassId::kNullPass;
     }
   }
+}
+
+void Compiler::SetEmitNonSemanticShaderDebugInfo() {
+  emit_nonsemantic_shader_debug_info_ = true;
+  SetGenerateDebugInfo();
 }
 
 void Compiler::SetOptimizationLevel(Compiler::OptimizationLevel level) {

@@ -339,6 +339,14 @@ pass.
 NOTE: Currently this option has no effect.  Full functionality depends on
 glslang support for generating debug info.
 
+==== `-g-nonsemantic`
+
+Requests that the compiler emit non-semantic shader debug information
+(`NonSemantic.Shader.DebugInfo.100`) into the generated SPIR-V, along with
+source-level debug info.
+
+This option implicitly enables `-g`.
+
 ==== `-O0`, `-Os`
 
 `-O` specifies which optimization level to use:

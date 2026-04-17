@@ -647,6 +647,34 @@ TEST_F(CompileStringWithOptionsTest, GenerateDebugInfoDisassembly) {
       HasSubstr("debug_info_sample"));
 }
 
+TEST_F(CompileStringWithOptionsTest, EmitNonSemanticShaderDebugInfoBinary) {
+  shaderc_compile_options_set_emit_nonsemantic_shader_debug_info(options_.get());
+  ASSERT_NE(nullptr, compiler_.get_compiler_handle());
+  const std::string binary_output = CompilationOutput(
+      kMinimalDebugInfoShader, shaderc_glsl_vertex_shader, options_.get());
+  // The binary output should contain the name of the vector (debug_info_sample)
+  // null-terminated, as well as the whole original source.
+  std::string vector_name("debug_info_sample");
+  vector_name.resize(vector_name.size() + 1);
+  EXPECT_THAT(binary_output, HasSubstr(vector_name));
+  EXPECT_THAT(binary_output, HasSubstr(kMinimalDebugInfoShader));
+}
+
+TEST_F(CompileStringWithOptionsTest,
+       EmitNonSemanticShaderDebugInfoDisassembly) {
+  shaderc_compile_options_set_emit_nonsemantic_shader_debug_info(options_.get());
+  ASSERT_NE(nullptr, compiler_.get_compiler_handle());
+  // The disassembly output should contain the NonSemantic import, debug source
+  // info, and the name of the vector: debug_info_sample.
+  const std::string disassembly_text = CompilationOutput(
+      kMinimalDebugInfoShader, shaderc_glsl_vertex_shader, options_.get(),
+      OutputType::SpirvAssemblyText);
+  EXPECT_THAT(disassembly_text,
+              HasSubstr("NonSemantic.Shader.DebugInfo.100"));
+  EXPECT_THAT(disassembly_text, HasSubstr("DebugSource"));
+  EXPECT_THAT(disassembly_text, HasSubstr("debug_info_sample"));
+}
+
 TEST_F(CompileStringWithOptionsTest, CompileAndOptimizeWithLevelZero) {
   shaderc_compile_options_set_optimization_level(
       options_.get(), shaderc_optimization_level_zero);

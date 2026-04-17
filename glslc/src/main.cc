@@ -643,6 +643,8 @@ int main(int argc, char** argv) {
       }
     } else if (arg == "-g") {
       compiler.options().SetGenerateDebugInfo();
+    } else if (arg == "-g-nonsemantic") {
+      compiler.options().SetEmitNonSemanticShaderDebugInfo();
     } else if (arg.starts_with("-O")) {
       if (arg == "-O") {
         compiler.options().SetOptimizationLevel(
